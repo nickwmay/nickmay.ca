@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { person } from '../data/person';
 
 interface Props {
   title: string;
@@ -9,20 +10,6 @@ interface Props {
 const { title, description, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og-image.png', Astro.site);
-
-// Search engines read this to understand who the site is about.
-const person = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Nick May',
-  url: 'https://nickmay.ca',
-  image: new URL('/images/headshot-smile.jpg', Astro.site).href,
-  jobTitle: 'Senior Director, Talent Operations & Technology',
-  worksFor: { '@type': 'Organization', name: 'Wealthsimple' },
-  address: { '@type': 'PostalAddress', addressLocality: 'Toronto', addressCountry: 'CA' },
-  alumniOf: { '@type': 'CollegeOrUniversity', name: 'American Musical and Dramatic Academy' },
-  sameAs: ['https://www.linkedin.com/in/nickwmay', 'https://theatretopikos.com'],
-};
 ---
 
 <!doctype html>
