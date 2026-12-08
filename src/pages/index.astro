@@ -247,6 +247,11 @@ const doors: Door[] = [
     hear.classList.toggle('playing', !voice.paused);
     hearLabel.textContent = !voice.paused ? 'Pause' : voice.currentTime > 0 && !voice.ended ? 'Keep listening' : voice.ended ? 'Play it again' : 'Hear me say hi';
   };
+  // Safari won't stream audio from a host without range requests (Cloudflare Pages), so hand it the whole file.
+  const loadVoice = () => fetch(voice.src).then((r) => (r.ok ? r.blob() : Promise.reject())).then((b) => {
+    if (voice.paused && voice.currentTime === 0) voice.src = URL.createObjectURL(new Blob([b], { type: 'audio/mp4' }));
+  }).catch(() => {});
+  if (document.readyState === 'complete') loadVoice(); else addEventListener('load', loadVoice, { once: true });
   const toggleVoice = () => { voice.paused ? voice.play().catch(syncVoice) : voice.pause(); };
   hear.addEventListener('click', toggleVoice);
   document.querySelector('.speak')!.addEventListener('click', () => { hear.closest('.unfurl')!.classList.add('open'); toggleVoice(); });
