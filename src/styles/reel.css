@@ -1,0 +1,140 @@
+/* The odd-jobs reel: a scrolling row of badges. Tap one to flip it. */
+.reel { --gutter: 24px; --paper: var(--bg); --body: var(--sans); --display: var(--serif); --accent: var(--orange); --ink-soft: var(--soft); max-width: 1200px; margin: 0 auto; }
+@keyframes blink { 50% { opacity: 0; } }
+.reel-window {
+  overflow: hidden; padding: 18px 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.reel-row { list-style: none; margin: 0; padding: 0; display: flex; gap: 18px; width: max-content; animation: reel 60s linear infinite; }
+.reel-window:hover .reel-row, .reel-window:focus-within .reel-row { animation-play-state: paused; }
+@keyframes reel { to { transform: translateX(calc(-50% - 9px)); } }
+.reel-hint { margin: 10px 0 0; text-align: center; font: 15px/1 var(--sans); color: var(--soft); }
+
+.badge {
+  position: relative; width: 176px; height: 112px;
+  padding: 0; border: 0; background: none; color: #1d1714; cursor: pointer;
+  perspective: 700px;
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform .3s cubic-bezier(.3,1.6,.5,1);
+}
+.reel-row li:nth-child(odd) .badge { --tilt: -2deg; }
+.reel-row li:nth-child(3n) .badge { --tilt: 1.5deg; }
+.badge:hover { transform: rotate(0) translateY(-4px) scale(1.04); }
+.badge-face {
+  position: absolute; inset: 0; border-radius: 8px;
+  display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  transition: transform .6s cubic-bezier(.4,.2,.2,1);
+  box-shadow: 0 12px 22px -14px rgba(0,0,0,.55);
+  overflow: hidden;
+}
+.badge-back {
+  transform: rotateY(180deg);
+  padding: 14px; text-align: center;
+  background: var(--ink); color: var(--paper);
+  font: italic 600 16px/1.25 'Newsreader', Georgia, serif;
+}
+.badge.flipped .badge-front { transform: rotateY(-180deg); }
+.badge.flipped .badge-back { transform: rotateY(0); }
+.badge-label { font: 700 13px/1.1 'Instrument Sans', system-ui, sans-serif; letter-spacing: .02em; }
+
+/* Odd jobs: hello sticker */
+.badge-oddjobs .badge-front { background: #fff; border: 2px solid #d62f2f; justify-content: flex-start; gap: 0; }
+.hello { width: 100%; padding: 8px 0 6px; background: #d62f2f; color: #fff; font: 900 18px/1 'Instrument Sans', sans-serif; letter-spacing: .06em; text-align: center; }
+.hello small { display: block; font-size: 10px; font-weight: 600; letter-spacing: .08em; margin-top: 2px; }
+.hello-name { flex: 1; display: grid; place-items: center; font: italic 700 24px/1 'Newsreader', serif; color: #1d1714; transform: rotate(-4deg); }
+
+/* Paper route: newsprint */
+.badge-paper .badge-front { background: #f4efe3; color: #1d1714; border: 1px solid #c9bfa8; }
+.masthead { font: 800 italic 17px/1 'Newsreader', serif; border-bottom: 2px solid #1d1714; padding-bottom: 3px; }
+.paper-cols { width: 70%; height: 22px; background: repeating-linear-gradient(90deg, #b9ae97 0 28%, transparent 28% 36%); opacity: .6;
+  -webkit-mask: repeating-linear-gradient(0deg, #000 0 2px, transparent 2px 5px); mask: repeating-linear-gradient(0deg, #000 0 2px, transparent 2px 5px); }
+
+/* McDonald's */
+.badge-mcd .badge-front { background: #da291c; color: #fff; }
+.arches { width: 54px; height: 54px; fill: #ffc72c; }
+
+
+/* Serving: order pad */
+.badge-serving .badge-front { background: #fffef7; color: #1d1714; border-top: 10px solid #3a7d44; justify-content: flex-start; padding-top: 10px; }
+.pad-head { font: 700 11px/1 'JetBrains Mono', monospace; color: #3a7d44; }
+.pad-lines { width: 78%; height: 30px; background: repeating-linear-gradient(0deg, transparent 0 9px, #d7d0bd 9px 10px); }
+.pad-lines + .badge-label { font: italic 600 15px/1 'Newsreader', serif; }
+
+/* Restaurants: chalkboard */
+.badge-restaurants .badge-front { background: #2b3a33; color: #f1efe6; border: 5px solid #8a5a30; }
+.chalk-head { font: italic 700 14px/1 'Newsreader', serif; opacity: .75; text-decoration: underline wavy rgba(241,239,230,.5); text-underline-offset: 4px; }
+.badge-restaurants .badge-label { font: 600 16px/1.15 'Newsreader', serif; text-align: center; padding: 0 10px; }
+
+/* Hotels: room key card */
+.badge-hotels .badge-front { background: linear-gradient(135deg, #e9e6df, #b9b3a6); color: #1d1714; align-items: flex-start; padding: 12px 14px; justify-content: flex-start; }
+.key-room { font: 700 11px/1 'JetBrains Mono', monospace; letter-spacing: .1em; }
+.key-stripe { position: absolute; left: 0; right: 0; bottom: 22px; height: 16px; background: #1d1714; }
+.badge-hotels .badge-label { position: absolute; left: 14px; bottom: 44px; font-size: 18px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reel-window { overflow-x: auto; }
+  .reel-row li[aria-hidden='true'] { display: none; }
+}
+@media (max-width: 600px) { .badge { width: 150px; height: 96px; } .reel-row { animation-duration: 52s; } }
+
+/* Reel: more badges */
+.badge-back { font-size: 15px; }
+.badge-c64 .badge-back { font-size: 13px; line-height: 1.3; padding: 10px; }
+.first-flag {
+  position: absolute; top: 6px; right: -22px; z-index: 2;
+  width: 80px; padding: 2px 0; text-align: center;
+  background: #ffd200; color: #1d1714;
+  font: 800 10px/1.3 'Instrument Sans', sans-serif; letter-spacing: .1em; text-transform: uppercase;
+  transform: rotate(35deg);
+}
+.badge-blockbuster .badge-front { background: #ffd200; }
+.bb-logo { width: 84%; height: auto; transform: rotate(-3deg); }
+
+.badge-c64 .badge-front { background: #7b71d5; padding: 10px; gap: 4px; }
+.c64-screen { width: 100%; flex: 1; background: #40318d; color: #7b71d5; padding: 6px 8px; display: flex; flex-direction: column; gap: 2px; font: 700 11px/1.2 'JetBrains Mono', monospace; text-align: left; }
+.c64-cursor { display: inline-block; width: 7px; height: 11px; margin-left: 4px; vertical-align: -1px; background: #7b71d5; animation: blink 1s steps(1) infinite; }
+.badge-c64 .badge-label { color: #fff; font-size: 12px; }
+
+.badge-lawns .badge-front { background: #fff; justify-content: flex-end; padding-bottom: 10px; }
+.lawn-snow { position: absolute; inset: 0 0 50% 0; background: radial-gradient(circle, #cfe3f5 1.5px, transparent 2px) 0 0 / 12px 12px, #f4f8fb; }
+.lawn-grass { position: absolute; inset: 50% 0 0 0; background: repeating-linear-gradient(90deg, #4f9a46 0 14px, #5fae55 14px 28px); }
+.badge-lawns .badge-label { position: relative; background: #fff; padding: 4px 10px; border-radius: 999px; }
+
+.badge-callcentre .badge-front { background: #d8d2c4; color: #1d1714; flex-direction: row; gap: 10px; padding: 0 12px; }
+.keypad { display: grid; grid-template-columns: repeat(3, 14px); gap: 3px; }
+.keypad i { font: 700 9px/14px 'JetBrains Mono', monospace; font-style: normal; text-align: center; background: #f4f0e6; border-radius: 3px; box-shadow: 0 1px 0 #9c9584; }
+.badge-callcentre .badge-label { text-align: left; font-size: 14px; }
+
+.badge-cater .badge-front { background: #151515; color: #fff; }
+.glass { width: 30px; height: 40px; }
+.glass path { fill: none; stroke: #f3ead7; stroke-width: 1.4; stroke-linecap: round; }
+.glass .wine { fill: #8e1a2c; stroke: none; }
+
+.badge-ambassador .badge-front { background: #7a3db8; color: #fff; }
+.gift { position: relative; width: 44px; height: 34px; background: #ff7ab6; border-radius: 3px; }
+.gift::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 8px; margin-left: -4px; background: #ffd200; }
+.gift::after { content: ''; position: absolute; top: 50%; left: 0; right: 0; height: 8px; margin-top: -4px; background: #ffd200; }
+
+.badge-writer .badge-front { background: #fbfaf5; color: #1d1714; border-left: 4px solid #c94a4a; align-items: flex-start; padding: 12px 14px; justify-content: space-between; }
+.typed { font: 400 11px/1.4 'JetBrains Mono', monospace; text-align: left; }
+.badge-writer .badge-label { font: italic 700 15px/1 'Newsreader', serif; }
+
+.badge-pm .badge-front { background: #e9e1cf; color: #1d1714; border-top: 12px solid #8a5a30; padding: 8px 14px; align-items: flex-start; justify-content: flex-start; gap: 4px; }
+.checklist { display: flex; flex-direction: column; gap: 2px; font: 600 11px/1.3 'JetBrains Mono', monospace; text-align: left; }
+.checklist i { font-style: normal; }
+.checklist i::before { content: '☑ '; color: #3f6b45; }
+.badge-pm .badge-label { font-size: 12.5px; text-align: left; }
+.motion-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-left: 10px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font: 500 14px/1 var(--sans); color: var(--ink); cursor: pointer; vertical-align: middle; }
+.motion-btn:hover { border-color: var(--ink); }
+.motion-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mb-icon { width: 8px; height: 9px; border-left: 3px solid currentColor; border-right: 3px solid currentColor; }
+.motion-btn[aria-pressed='true'] .mb-icon { border: 0; border-left: 8px solid currentColor; border-top: 4.5px solid transparent; border-bottom: 4.5px solid transparent; width: 0; height: 0; }
+.reel-window.paused .reel-row { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .motion-btn { display: none; } }
+/* Odd jobs badge: the Evolve Tours passport */
+.badge-tour .badge-front { background: #1f3a6b; color: #f3ead7; align-items: flex-start; justify-content: flex-end; padding: 12px 14px; }
+.pp-mark { position: absolute; top: 12px; left: 14px; font: 700 9px/1 var(--body); letter-spacing: .24em; text-transform: uppercase; color: #e9c97b; }
+.badge-tour .badge-label { max-width: 110px; text-align: left; }
+.tour-stamp { position: absolute; top: 14px; right: 12px; display: grid; place-items: center; width: 50px; height: 50px; border: 2px solid #e0703f; border-radius: 50%; font: 800 8px/1.1 var(--body); letter-spacing: .06em; text-transform: uppercase; text-align: center; color: #e0703f; transform: rotate(-14deg); }

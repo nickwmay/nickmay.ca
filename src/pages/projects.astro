@@ -1,69 +1,31 @@
 ---
-import Base from '../layouts/Base.astro';
-import SiteHeader from '../components/SiteHeader.astro';
-import SiteFooter from '../components/SiteFooter.astro';
-import Prop from '../components/Prop.astro';
-import { contact, secondStage, inDevelopment } from '../data/show';
+import Simple from '../layouts/Simple.astro';
+import { contact, inDevelopment, secondStage } from '../data/show';
 ---
 
-<Base
-  title="Side Projects · Nick May"
-  description="The Second Stage: Nick May's side projects. Queer history and the language people used to survive it, plus new work in rehearsal."
+<Simple
+  current="projects"
+  title="Projects · Nick May"
+  description="Nick May's side projects: Queer History Daily, Polari Pal, and a few things still cooking."
 >
-  <SiteHeader current="projects" />
+  <section class="hero">
+    <h1>I build odd little things.</h1>
+    <p class="sub">Mostly for fun. Some involve potatoes.</p>
+  </section>
 
-  <main class="projects-page">
-    <section class="section s2-hero" data-cue="LX 1 · SECOND STAGE">
-      <a class="s2-back" href="/full#side-projects">← Back to the main stage</a>
-      <div class="s2-masthead reveal">
-        <h1 class="s2-h1"><span class="eyebrow">The Second Stage</span>Side Projects</h1>
-        <p class="s2-intro">The smaller venue down the hall, where the experimental work plays.</p>
-      </div>
-      <nav class="s2-programme" aria-label="On this page">
-        <a href="#now-playing"><span class="s2-pnum">I</span> Now Playing <span class="s2-pcount">{secondStage.length} open to the public</span></a>
-        <a href="#in-rehearsal"><span class="s2-pnum">II</span> In Rehearsal <span class="s2-pcount">{inDevelopment.length} not ready for previews</span></a>
-      </nav>
-    </section>
+  <div class="cards" style="padding-top: 0">
+    {secondStage.map((p) => <a class="card" href={p.url}><img src={p.img} alt={p.alt} width="1200" height="630" /><b>{p.title} ↗</b><span>{p.blurb}</span></a>)}
+  </div>
 
-    <!-- NOW PLAYING -->
-    <section id="now-playing" class="section second-stage" data-cue="LX 2 · NOW PLAYING">
-      <header class="s2-head reveal">
-        <h2><span class="s2-pnum">I</span> Now Playing</h2>
-        <p>Queer history, and the language people used to survive it. Built for fun, sourced with care.</p>
-      </header>
-      <div class="s2-grid">
-        {secondStage.map((p, i) => (
-          <a class="s2-card reveal" href={p.url} style={`--d:${i * 90}ms`}>
-            <span class="s2-poster"><img src={p.img} alt={p.alt} loading="lazy" width="1200" height="630" /></span>
-            <span class="s2-kicker">{p.kicker}</span>
-            <span class="s2-title">{p.title}</span>
-            <span class="s2-blurb">{p.blurb}</span>
-            <span class="s2-notes">{p.notes.join(' · ')}</span>
-            <span class="s2-cta">Now playing <span aria-hidden="true">↗</span></span>
-          </a>
-        ))}
-      </div>
-    </section>
-
-    <!-- IN THE REHEARSAL HALL -->
-    <section id="in-rehearsal" class="section in-dev rehearsal-hall" data-cue="LX 3 · WORK LIGHT">
-      <header class="s2-head reveal">
-        <h2><span class="s2-pnum">II</span> In Rehearsal</h2>
-        <p>Work lights on, scripts in hand. You’re welcome to peek through the door.</p>
-      </header>
-      <div class="dev-cards">
-        {inDevelopment.map((d) => (
-          <article class:list={['dev-card', 'reveal', { 'is-potato': d.potato, 'is-chair': d.chair }]}>
-            <p class="dev-status">{d.status}</p>
-            <h3>{d.title}</h3>
-            <p>{d.blurb}</p>
-            <Prop kind={d.chair ? 'chair' : 'potato'} />
-            <a class="dev-cta" href={`mailto:${contact.email}?subject=${encodeURIComponent(d.subject)}`}>{d.cta} <span aria-hidden="true">→</span></a>
-          </article>
-        ))}
-      </div>
-    </section>
-  </main>
-
-  <SiteFooter />
-</Base>
+  <section>
+    <h2>Still cooking</h2>
+    <ul class="rows">
+      {inDevelopment.map((d) => (
+        <li><details>
+          <summary class="row"><div><b>{d.title}</b></div></summary>
+          <div class="more"><p>{d.blurb}</p><p><a href={`mailto:${contact.email}?subject=${encodeURIComponent(d.subject)}`}>{d.cta}</a></p></div>
+        </details></li>
+      ))}
+    </ul>
+  </section>
+</Simple>

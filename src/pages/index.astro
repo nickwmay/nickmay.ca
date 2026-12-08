@@ -1,5 +1,6 @@
 ---
 // The homepage: nickmay.ca as a one-minute conversation. One line, one picture, one choice at a time.
+import Socials from '../components/Socials.astro';
 import { person } from '../data/person';
 import { contact, secondStage, repertory, shopifyBag, mcdArches } from '../data/show';
 
@@ -74,8 +75,10 @@ const doors: Door[] = [
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <meta name="theme-color" content="#171615" />
     <script is:inline>
-      // Links to sections of the old homepage now live at /full.
-      if (/^#(cover|whos-who|prologue|act-1|act-2|intermission|throughline|speaking|repertory|side-projects|stage-door|second-stage|in-development)$/.test(location.hash)) location.replace('/full' + location.hash);
+      // Sections of the old homepage now have pages of their own.
+      const moved = { '#speaking': '/speaking', '#repertory': '/theatre', '#side-projects': '/projects', '#second-stage': '/projects', '#in-development': '/projects' };
+      if (moved[location.hash]) location.replace(moved[location.hash]);
+      else if (/^#(cover|whos-who|prologue|act-1|act-2|intermission|throughline|stage-door)$/.test(location.hash)) location.replace('/full' + location.hash);
     </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -151,8 +154,8 @@ const doors: Door[] = [
     <dialog aria-labelledby="menu-title">
       <form method="dialog"><button class="close" aria-label="Close">×</button></form>
       <h2 id="menu-title">Say hi</h2>
-      <a class="go out" href={`mailto:${contact.email}`}>{contact.email}</a>
-      <p class="menu-contact"><a href={contact.linkedin}>LinkedIn</a><a href={contact.substack}>Newsletter</a><a href="/full">The full site</a></p>
+      <a class="go out" href={`mailto:${contact.email}`}>Email</a>
+      <p class="menu-contact"><Socials /><a href="/full">The full site</a></p>
       <h3>Or jump to</h3>
       <ul class="menu-list">
         {doors.map((d) => <li><a href={`#${d.id}-1`}>{{ work: 'Work', speaking: 'Speaking', theatre: 'Theatre', nosy: 'Everything else' }[d.id]}</a></li>)}
@@ -364,7 +367,7 @@ const doors: Door[] = [
   .menu-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; padding: 0; list-style: none; }
   .menu-list a { display: grid; place-items: center; min-height: 48px; border: 1px solid var(--line); border-radius: 999px; font-size: 15px; font-weight: 500; text-decoration: none; }
   .menu-list a:hover { border-color: var(--ink); }
-  .menu-contact { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; margin: 18px 0 0; font-size: 15px; }
+  .menu-contact { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 12px; margin: 14px 0 0; font-size: 15px; }
   dialog :focus-visible { border-radius: 999px; }
 
   @keyframes word { from { opacity: 0; filter: blur(8px); transform: translateY(6px); } }
